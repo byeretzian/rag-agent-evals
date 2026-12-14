@@ -1,0 +1,118 @@
+# Hand-written eval set. `sources` lists the doc pages (slugs from data/pages.txt) that
+# answer the question; a retrieval hit on any of them counts. An empty list means the
+# question is out of scope and the agent should fall back instead of answering.
+# Every answer was checked against the page text on 2026-12-13.
+
+# --- Core entities -----------------------------------------------------------------
+- id: q01
+  question: What's the difference between a release and a release group?
+  sources: [Release_Group, Release]
+- id: q02
+  question: How long is a MusicBrainz identifier and what kind of ID is it?
+  sources: [MusicBrainz_Identifier]
+- id: q03
+  question: What happens to an entity's MBID when it gets merged into another entity?
+  sources: [MusicBrainz_Identifier]
+- id: q04
+  question: How is the length of a recording worked out when it appears on several releases?
+  sources: [Recording]
+- id: q05
+  question: Is a side of a vinyl record counted as its own medium?
+  sources: [Medium]
+- id: q06
+  question: Can relationships point at a track?
+  sources: [Track]
+- id: q07
+  question: Can a work be something other than music?
+  sources: [Work]
+- id: q08
+  question: What types of area does MusicBrainz distinguish?
+  sources: [Area]
+- id: q09
+  question: Who is allowed to add or modify instruments?
+  sources: [Instrument, Editor]
+- id: q10
+  question: What can an event's type be?
+  sources: [Event]
+
+# --- Identifiers -------------------------------------------------------------------
+- id: q11
+  question: Does an ISRC identify a song or a specific recording of it?
+  sources: [ISRC, ISWC]
+- id: q12
+  question: What is the format of an ISRC code?
+  sources: [ISRC]
+- id: q13
+  question: Why can the same CD release end up with several different disc IDs?
+  sources: [Disc_ID]
+- id: q14
+  question: How is a label code different from a catalog number?
+  sources: [Label/Label_Code]
+- id: q15
+  question: How many digits are in a UPC barcode versus an EAN-13?
+  sources: [Barcode]
+
+# --- Release metadata --------------------------------------------------------------
+- id: q16
+  question: What primary types can a release group have?
+  sources: [Release_Group/Type, Release_Group]
+- id: q17
+  question: Is a reissue of an album with bonus tracks considered a compilation?
+  sources: [Release_Group/Type]
+- id: q18
+  question: What release statuses are there, and what does bootleg mean?
+  sources: [Release]
+- id: q19
+  question: A release is five jewel cases inside a box. What packaging should I set?
+  sources: [Release/Packaging]
+- id: q20
+  question: Besides real countries, what special values can be used as a release country?
+  sources: [Release/Country]
+
+# --- Editing and community ---------------------------------------------------------
+- id: q21
+  question: How long does a newly submitted edit normally stay open for voting?
+  sources: [Edit]
+- id: q22
+  question: What do I need to stop being a beginner editor and be allowed to vote?
+  sources: [Editor]
+- id: q23
+  question: When should I not use a disambiguation comment?
+  sources: [Disambiguation_Comment]
+- id: q24
+  question: What kinds of alias can an artist have?
+  sources: [Aliases]
+- id: q25
+  question: Which entities can be rated, and on what scale?
+  sources: [Rating_System]
+
+# --- API and data ------------------------------------------------------------------
+- id: q26
+  question: What are the default and maximum page sizes for browse requests in the API?
+  sources: [MusicBrainz_API]
+- id: q27
+  question: How do I get JSON instead of XML from the web service?
+  sources: [MusicBrainz_API]
+- id: q28
+  question: What checks does the rate limiter run before rejecting a request with a 503?
+  sources: [MusicBrainz_API/Rate_Limiting]
+- id: q29
+  question: What query syntax does the search endpoint accept?
+  sources: [MusicBrainz_API/Search]
+- id: q30
+  question: Under what license is MusicBrainz's core data released?
+  sources: [About/Data_License]
+
+# --- Out of scope: the agent should fall back ---------------------------------------
+- id: u01
+  question: What is the capital of Australia?
+  sources: []
+- id: u02
+  question: How much does a Spotify Premium subscription cost per month?
+  sources: []
+- id: u03
+  question: Which album won the Grammy for Album of the Year in 2015?
+  sources: []
+- id: u04
+  question: How do I write a file naming script in MusicBrainz Picard?
+  sources: []

@@ -1,0 +1,22 @@
+name: CI
+
+# Runs lint and the offline test suite only. The LLM evals cost money and need API keys,
+# so they are run by hand (`rag-evals eval`), never in CI.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -v

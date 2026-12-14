@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+.env
+
+# Fetched docs are CC BY-NC-SA 3.0: not redistributed here.
+data/raw/
+.chroma/
+mlruns/
+mlflow.db
+mlartifacts/
