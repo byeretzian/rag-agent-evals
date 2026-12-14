@@ -6,6 +6,8 @@ import argparse
 import logging
 import sys
 
+from dotenv import load_dotenv
+
 from rag_agent_evals.config import Settings
 
 
@@ -79,6 +81,9 @@ def cmd_eval(args: argparse.Namespace) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
+    # Put .env values (e.g. ANTHROPIC_API_KEY) in the real environment, where the
+    # provider SDKs look for them. Variables already set in the shell win.
+    load_dotenv()
     parser = argparse.ArgumentParser(prog="rag-evals", description=__doc__)
     parser.add_argument("-v", "--verbose", action="store_true")
     sub = parser.add_subparsers(dest="command", required=True)

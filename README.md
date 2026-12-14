@@ -53,7 +53,7 @@ flowchart LR
 
 ```bash
 uv sync
-cp .env.example .env         # then add credentials: `ant auth login` or ANTHROPIC_API_KEY
+cp .env.example .env         # then set ANTHROPIC_API_KEY in .env (git-ignored)
 
 uv run rag-evals ingest      # fetch ~52 pages (about a minute, cached after), chunk, index
 uv run rag-evals ask "What's the difference between a release and a release group?"
