@@ -47,7 +47,9 @@ flowchart LR
   `init_chat_model`, set by env var. The defaults are Claude Opus 5.5 for answers and the
   judge, and Claude Haiku 5.5 for relevance grading, a small, frequent classification
   step. To use OpenAI, run `uv sync --extra openai` and set e.g.
-  `RAG_ANSWER_MODEL=openai:gpt-5.4-mini`.
+  `RAG_ANSWER_MODEL=openai:gpt-5.4-mini`. To run the answer step free on your own
+  machine, install [Ollama](https://ollama.com), `ollama pull llama3.2:3b`, run
+  `uv sync --extra ollama` and set `RAG_ANSWER_MODEL=ollama:llama3.2:3b`.
 
 ## Quickstart
 
@@ -91,17 +93,25 @@ citations, and any claims the judge marked unsupported.
 
 ### Results
 
-Retrieval metrics, measured 2026-12-13 over the 30 in-scope questions:
+All numbers measured 2026-12-13.
 
-| config | chunk size / overlap | top-k | answer model | hit_rate | mrr | faithfulness | routing_accuracy |
-|---|---|---|---|---|---|---|---|
-| small-chunks | 400 / 50 | 5 | Opus 5.5 | 1.000 | **0.983** | not run yet | not run yet |
-| baseline | 800 / 100 | 5 | Opus 5.5 | 1.000 | 0.936 | not run yet | not run yet |
-| large-chunks-k3 | 1500 / 150 | 3 | Opus 5.5 | 0.967 | 0.917 | not run yet | not run yet |
-| baseline-sonnet | 800 / 100 | 5 | Sonnet 5.5 | 1.000 | 0.936 | not run yet | not run yet |
+**Retrieval**, every config, over the 30 in-scope questions (no LLM involved, so these
+don't depend on the model settings):
 
-The LLM columns are filled by `uv run rag-evals eval`, which hasn't been run for this
-README yet.
+| config | chunk size / overlap | top-k | hit_rate | mrr |
+|---|---|---|---|---|
+| small-chunks | 400 / 50 | 5 | 1.000 | **0.983** |
+| baseline | 800 / 100 | 5 | 1.000 | 0.936 |
+| large-chunks-k3 | 1500 / 150 | 3 | 0.967 | 0.917 |
+| baseline-sonnet | 800 / 100 | 5 | 1.000 | 0.936 |
+
+**Full agent**, `baseline` config only, all 34 questions. To keep the run nearly free, the
+answers came from a small local model (Llama 3.2 3B via Ollama), and grading and judging
+used Claude Haiku 5.5. The default Opus/Sonnet configs haven't been run end to end yet.
+
+| answer model | judge | routing_accuracy | answer_rate | faithfulness | citation_precision | mean latency |
+|---|---|---|---|---|---|---|
+| Llama 3.2 3B (local) | Haiku 5.5 | 1.000 | 1.000 | 0.924 | 0.983 | 3.1 s |
 
 **Reading these numbers honestly:**
 - Smaller chunks rank the right page higher (MRR 0.98 vs 0.92), probably because a
@@ -110,6 +120,18 @@ README yet.
 - Retrieval is near ceiling on this set. The questions were written while reading the
   pages, so they share the docs' vocabulary. The set is good at catching regressions but
   bad at separating good configs from great ones.
+- Routing was perfect: all 30 in-scope questions were answered, and all 4 out-of-scope
+  ones (including the near-domain Grammy and Picard questions) got the fallback.
+- The faithfulness misses show what a 3B model does wrong. Asked for the ISRC format, it
+  answered from its own knowledge with no citation (faithfulness 0). Asked for release
+  group primary types, it said "two" when the page lists five. The judge caught that the
+  passages don't support "exactly two".
+- **Faithfulness is not correctness.** It checks that claims are supported by the
+  passages, not that the answer is complete. A short answer that leaves out three of five
+  types can still score well. A completeness metric against reference answers would be
+  the next metric to add.
+- The judge is itself a model and makes mistakes. On one question, Haiku marked the
+  answer's own reference to "passage [2]" as an unsupported claim.
 - The next improvement is harder questions: paraphrased, multi-page, and questions whose
   answer sits in a table. An eval that everything passes isn't measuring much.
 
