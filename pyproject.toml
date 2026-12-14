@@ -22,6 +22,7 @@ dependencies = [
 
 [project.optional-dependencies]
 openai = ["langchain-openai>=1.0"]
+ollama = ["langchain-ollama>=1.0"]
 
 [project.scripts]
 rag-evals = "rag_agent_evals.cli:main"
